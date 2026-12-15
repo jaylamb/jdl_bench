@@ -25,6 +25,8 @@ File        : README.md
 
 Description : Project README.
 
+[![Resume preview](resume.png)](resume.pdf)
+
 # Resume
 My resume.
 
