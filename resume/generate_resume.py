@@ -83,6 +83,23 @@ class GenerateResume:
         except subprocess.CalledProcessError as called_process_error_message:
             self.logger.error(called_process_error_message)
 
+    def generate_preview(self) -> None:
+        """Render the first page of the PDF to a PNG for the README preview."""
+        resume_directory = self.repository_root_directory / self.document_filepath.parent
+        preview_command = [
+            "pdftoppm",
+            "-png",
+            "-r", "150",
+            "-singlefile",
+            f"{self.document_filename}.pdf",
+            self.document_filename,
+        ]
+        try:
+            subprocess.run(preview_command, check=True, cwd=resume_directory)
+            self.logger.info(f"Wrote {resume_directory / self.document_filename}.png")
+
+        except subprocess.CalledProcessError as called_process_error_message:
+            self.logger.error(called_process_error_message)
 
 if __name__ == "__main__":
     logging.basicConfig(
@@ -94,4 +111,5 @@ if __name__ == "__main__":
 
     resume_generator = GenerateResume()
     resume_generator.generate_document()
+    resume_generator.generate_preview()
     resume_generator.cleanup()
